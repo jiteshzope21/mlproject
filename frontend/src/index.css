@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts loaded in index.html ── */
+
+@layer base {
+  :root {
+    /* Dark Mode */
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-card: rgba(18, 18, 18, 0.85);
+    --bg-glass: rgba(18, 18, 18, 0.75);
+    --border-color: rgba(212, 175, 55, 0.15);
+    --border-bright: rgba(212, 175, 55, 0.3);
+    --text-primary: #f8f6f2;
+    --text-secondary: #d4d4d4;
+    --text-muted: #a0a0a0;
+    --accent-gold: #d4af37;
+    --accent-gold-light: #e8c47f;
+    --scrollbar-track: #1e1e1e;
+    --scrollbar-thumb: #2d2d2d;
+  }
+
+  .light {
+    /* Light Mode */
+    --bg-primary: #fdfbf7;
+    --bg-secondary: #f8f6f2;
+    --bg-card: rgba(253, 251, 247, 0.9);
+    --bg-glass: rgba(253, 251, 247, 0.8);
+    --border-color: rgba(212, 175, 55, 0.15);
+    --border-bright: rgba(212, 175, 55, 0.35);
+    --text-primary: #064e3b;
+    --text-secondary: #0a5c48;
+    --text-muted: #15803d;
+    --accent-gold: #d4af37;
+    --accent-gold-light: #e8c47f;
+    --scrollbar-track: #f4f4f4;
+    --scrollbar-thumb: #e4e4e4;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* ── Card (Glassmorphism) ── */
+  .card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border-color);
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+  }
+  .card:hover {
+    border-color: var(--border-bright);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ── Gold Button ── */
+  .btn-gold {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+    color: var(--bg-primary);
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    padding: 0.65rem 1.75rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+
+  /* ── Ghost Button ── */
+  .btn-ghost {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--border-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: var(--accent-gold);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+  }
+
+  /* ── Input ── */
+  .input-field {
+    background: var(--bg-glass);
+    border: 0.5px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 0.65rem 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* ── Label ── */
+  .input-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Section Title ── */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+  }
+
+  /* ── Gold divider ── */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+
+  /* ── Shimmer skeleton ── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-card) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+  }
+
+  /* ── Stat card number ── */
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    line-height: 1;
+  }
+
+  /* ── Recommendation badge ── */
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(212, 175, 55, 0.08);
+    border: 0.5px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.72rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent-gold);
+    transition: all 0.3s ease;
+  }
+  .rec-badge:hover {
+    background: rgba(212, 175, 55, 0.15);
+  }
+}
+
+/* ── Animations ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(201,153,58,0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(201,153,58,0);   }
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-fade-in  { animation: fadeIn  0.5s ease both; }
+.animate-slide-up { animation: slideUp 0.5s ease both; }
+.animate-float    { animation: floatUp 3s ease-in-out infinite; }
+.animate-pulse-gold { animation: pulseGold 2s ease-in-out infinite; }
+
+/* Staggered children */
+.stagger > *:nth-child(1) { animation-delay: 0ms;   }
+.stagger > *:nth-child(2) { animation-delay: 80ms;  }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ── Recharts custom styles ── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border-color) !important;
+}
+.recharts-text {
+  fill: var(--text-muted) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: 8px !important;
+}
+
+/* ── Range slider ── */
+input[type='range'] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-color);
+  outline: none;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+  transition: all 0.3s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+  transform: scale(1.1);
+}
+
+/* ── Select ── */
+select.input-field {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  transition: all 0.3s ease;
+}
+select.input-field option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* ── Page transition wrapper ── */
+.page-enter {
+  animation: slideUp 0.3s ease both;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .card {
+    margin: 0 1rem;
+  }
+}
+
